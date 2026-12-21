@@ -594,6 +594,8 @@ export function Landing({ claseFuentes }: { claseFuentes: string }) {
           <span>strappy</span>
         </div>
         <nav aria-label="Legal">
+          <Link href="/equipo-agentes-ia-pymes">El equipo de agentes</Link>
+          <Link href="/gestion-anuncios-ia">Anuncios con IA</Link>
           <Link href="/policy">Privacidad</Link>
           <Link href="/terms">Términos</Link>
           <Link href="/entrar">Entrar</Link>
