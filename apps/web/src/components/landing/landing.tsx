@@ -12,6 +12,7 @@
  * que suaviza el desplazamiento; la física de las acreditaciones va en su
  * propio componente con Matter.js. Todo respeta `prefers-reduced-motion`.
  */
+import { AtosFaq } from "@/components/AtosFaq";
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -584,6 +585,7 @@ export function Landing({ claseFuentes }: { claseFuentes: string }) {
             ))}
           </div>
         </section>
+        <AtosFaq ruta="/" />
       </main>
 
       <footer className="lp-pie-pagina">

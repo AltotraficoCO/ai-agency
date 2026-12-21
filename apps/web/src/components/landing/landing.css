@@ -1736,3 +1736,10 @@ html:has(.landing) body {
     filter: none;
   }
 }
+
+/* Preguntas frecuentes que escribe AT OS (atos/seo.json): solo aparecen si hay entradas */
+.lp-faq-atos { max-width: 760px; margin: 0 auto; padding: 64px 24px; }
+.lp-faq-atos h2 { margin: 0 0 24px; }
+.lp-faq-atos details { border-top: 1px solid currentColor; padding: 14px 0; }
+.lp-faq-atos summary { cursor: pointer; font-weight: 600; }
+.lp-faq-atos p { margin: 10px 0 0; opacity: 0.85; }
