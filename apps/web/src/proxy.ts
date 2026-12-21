@@ -31,6 +31,8 @@ const PUBLICAS = [
   "/actualizar-clave",
   "/policy",
   "/terms",
+  "/equipo-agentes-ia-pymes",
+  "/gestion-anuncios-ia",
   "/auth",
   "/api/auth",
   "/api/webhooks",
