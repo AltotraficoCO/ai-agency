@@ -87,7 +87,7 @@ export function Landing({ claseFuentes }: { claseFuentes: string }) {
       if (quieto) return () => anclas.forEach((a) => a.removeEventListener("click", alPulsarAncla));
 
       // ── Portada: el titular cae palabra a palabra, como piezas de plastilina
-      const titular = SplitText.create(".lp-portada h1 .lp-linea", { type: "words", wordsClass: "lp-palabra" });
+      const titular = SplitText.create(".lp-portada h1 .lp-linea", { type: "words", wordsClass: "lp-palabra", aria: "none" });
       gsap
         .timeline({ delay: 0.15 })
         .from(titular.words, {
@@ -319,7 +319,8 @@ export function Landing({ claseFuentes }: { claseFuentes: string }) {
                 </span>
               </span>
             </h1>
-            <p className="lp-portada-bajada lp-entrada">
+            {/* Sin animación de entrada: es el texto más grande de la portada y Google mide cuándo aparece. */}
+            <p className="lp-portada-bajada">
               Cuatro agentes de IA que se reparten el trabajo de tu negocio: contestan tu WhatsApp, vigilan tus
               anuncios, cuidan tu web y llevan tus cuentas. Ellos hacen; tú das el visto bueno.
             </p>
@@ -413,6 +414,11 @@ export function Landing({ claseFuentes }: { claseFuentes: string }) {
                       <span>Regla de la casa</span>
                       {m.regla}
                     </div>
+                    {m.pagina && (
+                      <Link href={m.pagina.ruta} className="lp-expediente-mas">
+                        {m.pagina.enlace} <ArrowRight size={16} aria-hidden />
+                      </Link>
+                    )}
                   </div>
                 </div>
               </article>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { JsonLd, PreguntasFrecuentes, type PreguntaFrecuente } from "@/components/contenido/json-ld";
+import { EsquemaPagina, JsonLd, PreguntasFrecuentes, type PreguntaFrecuente } from "@/components/contenido/json-ld";
 import { fechaLarga } from "@/components/contenido/fecha";
 import { ARTICULOS, metadataContenido, SITIO } from "@/lib/sitio-publico";
 
@@ -107,6 +107,7 @@ export default function Articulo() {
       </p>
 
       <PreguntasFrecuentes faq={FAQ} />
+      <EsquemaPagina ruta={ARTICULO.ruta} nombre="Checklist de cierre de año" padre={{ ruta: "/blog", nombre: "Blog" }} />
 
       <JsonLd
         datos={{
@@ -115,11 +116,12 @@ export default function Articulo() {
           headline: ARTICULO.titulo,
           description: ARTICULO.resumen,
           datePublished: ARTICULO.fecha,
+          dateModified: ARTICULO.fecha,
           inLanguage: "es",
           image: `${SITIO}/opengraph-image.png`,
           mainEntityOfPage: `${SITIO}${ARTICULO.ruta}`,
-          author: { "@type": "Organization", name: "Strappy", url: SITIO },
-          publisher: { "@type": "Organization", name: "Strappy", url: SITIO },
+          author: { "@type": "Organization", "@id": `${SITIO}/#organizacion`, name: "Strappy", url: SITIO },
+          publisher: { "@type": "Organization", "@id": `${SITIO}/#organizacion`, name: "Strappy", url: SITIO, logo: `${SITIO}/iconos/icono-512.png` },
         }}
       />
     </>

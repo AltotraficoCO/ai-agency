@@ -1,6 +1,7 @@
 export const metadata = {
   title: "Política de privacidad",
   description: "Qué datos trata Strappy, para qué, con quién y qué derechos tienes.",
+  alternates: { canonical: "/policy" },
 };
 
 const ACTUALIZADA = "22 de septiembre de 2026";

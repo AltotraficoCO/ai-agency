@@ -16,6 +16,8 @@ export type Miembro = {
   readonly numero: string;
   readonly seEncarga: readonly string[];
   readonly regla: string;
+  /** La página que cuenta su trabajo con detalle, si existe. */
+  readonly pagina?: { readonly ruta: string; readonly enlace: string };
 };
 
 export const EQUIPO: readonly Miembro[] = [
@@ -32,6 +34,7 @@ export const EQUIPO: readonly Miembro[] = [
       "Te pasa la conversación cuando hace falta una persona",
     ],
     regla: "Cuando el cliente necesita a alguien de carne y hueso, se aparta.",
+    pagina: { ruta: "/agente-ia-whatsapp-atencion-citas-pedidos", enlace: "Cómo atiende tu WhatsApp" },
   },
   {
     slug: "marketing",
@@ -46,6 +49,7 @@ export const EQUIPO: readonly Miembro[] = [
       "Propone mover el presupuesto hacia lo que sí funciona",
     ],
     regla: "Nunca mueve tu dinero sin que lo apruebes.",
+    pagina: { ruta: "/gestion-anuncios-ia", enlace: "Cómo gestiona tus anuncios" },
   },
   {
     slug: "webmaster",
@@ -74,6 +78,7 @@ export const EQUIPO: readonly Miembro[] = [
       "Responde con tablas claras, no con rodeos",
     ],
     regla: "Las cifras salen de tu contabilidad, no de su imaginación.",
+    pagina: { ruta: "/facturacion-cobranza-nomina-alegra-ia", enlace: "Cómo trabaja con Alegra" },
   },
 ];
 

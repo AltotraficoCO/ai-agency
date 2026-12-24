@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ARTICULOS, metadataContenido } from "@/lib/sitio-publico";
+import { EsquemaPagina } from "@/components/contenido/json-ld";
 import { fechaLarga } from "@/components/contenido/fecha";
 
 export const metadata = metadataContenido({
@@ -23,6 +24,7 @@ export default function PaginaBlog() {
           <p>{a.resumen}</p>
         </section>
       ))}
+      <EsquemaPagina ruta="/blog" nombre="Blog" />
     </>
   );
 }

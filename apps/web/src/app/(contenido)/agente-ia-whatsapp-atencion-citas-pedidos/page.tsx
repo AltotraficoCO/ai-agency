@@ -1,13 +1,15 @@
 import Link from "next/link";
-import { PreguntasFrecuentes, type PreguntaFrecuente } from "@/components/contenido/json-ld";
+import { EsquemaPagina, PreguntasFrecuentes, type PreguntaFrecuente } from "@/components/contenido/json-ld";
 import { metadataContenido } from "@/lib/sitio-publico";
+
+const DESCRIPCION =
+  "El agente de Comunicaciones de Strappy atiende WhatsApp, agenda citas y toma pedidos para pymes, con supervisión humana y pago por trabajo realizado.";
 
 export const metadata = metadataContenido({
   ruta: "/agente-ia-whatsapp-atencion-citas-pedidos",
   titulo: "Agente de IA para WhatsApp: atención, citas y pedidos para pymes",
   tituloSeo: "Agente de IA para WhatsApp: citas y pedidos | Strappy",
-  descripcion:
-    "El agente de Comunicaciones de Strappy atiende WhatsApp, agenda citas y toma pedidos para pymes, con supervisión humana y pago por trabajo realizado.",
+  descripcion: DESCRIPCION,
 });
 
 const FAQ: readonly PreguntaFrecuente[] = [
@@ -102,6 +104,7 @@ export default function Pagina() {
       </p>
 
       <PreguntasFrecuentes faq={FAQ} />
+      <EsquemaPagina ruta="/agente-ia-whatsapp-atencion-citas-pedidos" nombre="WhatsApp con IA" servicio={{ nombre: "Agente de IA para WhatsApp", descripcion: DESCRIPCION }} />
     </>
   );
 }
