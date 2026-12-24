@@ -15,4 +15,5 @@ storybook-static/
 # Capturas de referencia de la competencia (no versionadas, pesan mucho)
 .playwright-mcp/
 *.png
+!apps/web/src/app/*.png
 !assets/*

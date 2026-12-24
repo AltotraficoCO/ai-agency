@@ -1,17 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { PreguntasFrecuentes, type PreguntaFrecuente } from "@/components/contenido/json-ld";
+import { metadataContenido } from "@/lib/sitio-publico";
 
 const TITULO = "Gestión de Google Ads, Facebook e Instagram con IA sin agencia tradicional";
 const DESCRIPCION =
   "El agente de Marketing de Strappy gestiona y optimiza tus campañas en Google Ads, Facebook e Instagram, con supervisión humana y pago por trabajo realizado. Comparativa con Madgicx, Optmyzr y AdCreative.ai.";
 
-export const metadata: Metadata = {
-  title: { absolute: "Gestión de anuncios con IA sin agencia | Strappy" },
-  description: DESCRIPCION,
-  alternates: { canonical: "https://www.strappy.io/gestion-anuncios-ia" },
-  openGraph: { title: TITULO, description: DESCRIPCION, url: "https://www.strappy.io/gestion-anuncios-ia", siteName: "Strappy", locale: "es_CO", type: "article" },
-};
+export const metadata = metadataContenido({ ruta: "/gestion-anuncios-ia", titulo: TITULO, tituloSeo: "Gestión de anuncios con IA sin agencia | Strappy", descripcion: DESCRIPCION });
 
 const FAQ: readonly PreguntaFrecuente[] = [
   {

@@ -1,17 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd, PreguntasFrecuentes, type PreguntaFrecuente } from "@/components/contenido/json-ld";
+import { metadataContenido } from "@/lib/sitio-publico";
 
 const TITULO = "Equipo de agentes de IA para pymes con supervisión humana y pago por trabajo realizado";
 const DESCRIPCION =
   "Strappy es un equipo de agentes de IA para pymes de España y Latinoamérica: Comunicaciones, Marketing, Desarrollo y Financiero, con supervisión humana y pago por trabajo realizado.";
 
-export const metadata: Metadata = {
-  title: { absolute: `${TITULO} | Strappy` },
-  description: DESCRIPCION,
-  alternates: { canonical: "https://www.strappy.io/equipo-agentes-ia-pymes" },
-  openGraph: { title: TITULO, description: DESCRIPCION, url: "https://www.strappy.io/equipo-agentes-ia-pymes", siteName: "Strappy", locale: "es_CO", type: "article" },
-};
+export const metadata = metadataContenido({ ruta: "/equipo-agentes-ia-pymes", titulo: TITULO, tituloSeo: `${TITULO} | Strappy`, descripcion: DESCRIPCION });
 
 const FAQ: readonly PreguntaFrecuente[] = [
   {
@@ -80,7 +75,8 @@ export default function Pagina() {
       </p>
 
       <p>
-        <Link href="/registro">Empieza con Strappy</Link> · <Link href="/gestion-anuncios-ia">Ver cómo gestiona los anuncios</Link>
+        <Link href="/registro">Empieza con Strappy</Link> · <Link href="/agente-ia-whatsapp-atencion-citas-pedidos">WhatsApp con IA</Link> ·{" "}
+        <Link href="/gestion-anuncios-ia">Anuncios con IA</Link> · <Link href="/facturacion-cobranza-nomina-alegra-ia">Alegra con IA</Link>
       </p>
 
       <PreguntasFrecuentes faq={FAQ} />
