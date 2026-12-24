@@ -17,6 +17,7 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Matter from "matter-js";
+import { esLigero } from "./ligero";
 import type { Miembro } from "./datos";
 
 type Props = {
@@ -45,13 +46,13 @@ export function Acreditaciones({ equipo, velocidad }: Props) {
     let ancho = 0;
     let alto = 0;
     let motor = Engine.create();
-    let cuerdas: { ancla: Matter.Vector; eslabones: Matter.Body[]; tarjeta: Matter.Body; alto: number }[] = [];
+    let cuerdas: { ancla: Matter.Vector; eslabones: Matter.Body[]; tarjeta: Matter.Body; ancho: number; alto: number }[] = [];
     let agarre: { restriccion: Matter.Constraint; id: number } | null = null;
 
     function montar() {
       ancho = contenedor!.clientWidth;
       alto = contenedor!.clientHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, esLigero() ? 1.5 : 2);
       canvas!.width = ancho * dpr;
       canvas!.height = alto * dpr;
       canvas!.style.width = `${ancho}px`;
@@ -139,7 +140,7 @@ export function Acreditaciones({ equipo, velocidad }: Props) {
           }),
         );
         Composite.add(motor.world, [...eslabones, tarjeta, ...uniones]);
-        cuerdas.push({ ancla, eslabones, tarjeta, alto: th });
+        cuerdas.push({ ancla, eslabones, tarjeta, ancho: tw, alto: th });
 
         const el = tarjetas.current[i];
         if (el) {
@@ -200,9 +201,7 @@ export function Acreditaciones({ equipo, velocidad }: Props) {
       cuerdas.forEach((c, i) => {
         const el = tarjetas.current[i];
         if (!el) return;
-        const w = el.offsetWidth;
-        const h = el.offsetHeight;
-        el.style.transform = `translate3d(${c.tarjeta.position.x - w / 2}px, ${c.tarjeta.position.y - h / 2}px, 0) rotate(${c.tarjeta.angle}rad)`;
+        el.style.transform = `translate3d(${c.tarjeta.position.x - c.ancho / 2}px, ${c.tarjeta.position.y - c.alto / 2}px, 0) rotate(${c.tarjeta.angle}rad)`;
       });
     }
 
@@ -216,16 +215,27 @@ export function Acreditaciones({ equipo, velocidad }: Props) {
 
     let visible = true;
     let marco = 0;
+    let quietud = 0;
     let anterior = performance.now();
     let acumulado = 0;
     const PASO = 1000 / 60;
 
-    function bucle(ahora: number) {
+    // El bucle se duerme fuera de pantalla o cuando todo quedó quieto, y lo
+    // despiertan el desplazamiento, un agarre o volver a la vista.
+    function despertar() {
+      quietud = 0;
+      if (quieto || !visible || marco) return;
+      anterior = performance.now();
       marco = requestAnimationFrame(bucle);
-      if (!visible) {
-        anterior = ahora;
-        return;
-      }
+    }
+    const enReposo = () =>
+      !agarre &&
+      Math.abs(velocidad.current) <= 0.2 &&
+      cuerdas.every((c) => c.tarjeta.speed < 0.03 && Math.abs(c.tarjeta.angularVelocity) < 0.0003);
+
+    function bucle(ahora: number) {
+      marco = 0;
+      if (!visible) return;
       acumulado += Math.min(ahora - anterior, 100);
       anterior = ahora;
 
@@ -246,11 +256,15 @@ export function Acreditaciones({ equipo, velocidad }: Props) {
       }
       colocar();
       pintar();
+      quietud = enReposo() ? quietud + 1 : 0;
+      if (quietud < 45) marco = requestAnimationFrame(bucle);
     }
-    if (!quieto) marco = requestAnimationFrame(bucle);
+    despertar();
+    window.addEventListener("scroll", despertar, { passive: true });
 
     const vigia = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
+      if (visible) despertar();
     });
     vigia.observe(contenedor);
 
@@ -276,6 +290,7 @@ export function Acreditaciones({ equipo, velocidad }: Props) {
       });
       Composite.add(motor.world, restriccion);
       agarre = { restriccion, id: ev.pointerId };
+      despertar();
       (ev.currentTarget as HTMLElement).dataset.agarrada = "si";
     };
     const alMover = (ev: PointerEvent) => {
@@ -309,6 +324,7 @@ export function Acreditaciones({ equipo, velocidad }: Props) {
       anchoPrevio = contenedor.clientWidth;
       Engine.clear(motor);
       montar();
+      despertar();
       if (quieto) {
         for (let k = 0; k < 240; k++) Engine.update(motor, 1000 / 60);
         colocar();
@@ -322,6 +338,7 @@ export function Acreditaciones({ equipo, velocidad }: Props) {
       vigia.disconnect();
       observador.disconnect();
       quitar.forEach((f) => f());
+      window.removeEventListener("scroll", despertar);
       window.removeEventListener("pointermove", alMover);
       window.removeEventListener("pointerup", alSoltar);
       window.removeEventListener("pointercancel", alSoltar);

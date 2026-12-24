@@ -9,12 +9,14 @@
  * fotograma se dibuja o se modela de nuevo y nunca queda idéntico.
  */
 import { useEffect, useRef } from "react";
+import { esLigero } from "./ligero";
 
 export function FiltroHervor() {
   const ruido = useRef<SVGFETurbulenceElement>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // En el móvil el CSS quita el filtro: cada semilla nueva repinta todos los trazos.
+    if (esLigero() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let semilla = 1;
     const t = window.setInterval(() => {
       semilla = (semilla % 4) + 1;

@@ -28,6 +28,7 @@ import { Strap } from "@strappy/ui";
 import { Acreditaciones } from "./acreditaciones";
 import { ChatWhatsApp, Permiso } from "./mando";
 import { Chulo, Circulo, FiltroHervor, Flecha, Subrayado } from "./garabatos";
+import { esLigero } from "./ligero";
 import { CINTA_ABAJO, CINTA_ARRIBA, DISENADOR, EQUIPO, UN_DIA, type Momento } from "./datos";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, useGSAP);
@@ -48,8 +49,10 @@ export function Landing({ claseFuentes }: { claseFuentes: string }) {
       };
 
       // ── Desplazamiento suave, sincronizado con ScrollTrigger ──────────────
+      // En pantallas táctiles el desplazamiento nativo ya es suave: Lenis sobra.
+      const ligero = esLigero();
       let lenis: Lenis | null = null;
-      if (!quieto) {
+      if (!quieto && !ligero) {
         lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 0.95 });
         lenis.on("scroll", (l: Lenis) => {
           velocidad.current = l.velocity;
@@ -57,6 +60,8 @@ export function Landing({ claseFuentes }: { claseFuentes: string }) {
         });
         alReloj((t) => lenis?.raf(t * 1000));
         gsap.ticker.lagSmoothing(0);
+      }
+      if (!quieto) {
         // La velocidad se apaga sola cuando la rueda para.
         alReloj(() => {
           velocidad.current *= 0.9;
@@ -70,7 +75,12 @@ export function Landing({ claseFuentes }: { claseFuentes: string }) {
         if (!destino || destino === "#") return;
         e.preventDefault();
         if (lenis) lenis.scrollTo(destino, { offset: -70 });
-        else document.querySelector(destino)?.scrollIntoView();
+        else {
+          const el = document.querySelector(destino);
+          if (!el) return;
+          const top = el.getBoundingClientRect().top + window.scrollY - 70;
+          window.scrollTo({ top, behavior: quieto ? "auto" : "smooth" });
+        }
       };
       anclas.forEach((a) => a.addEventListener("click", alPulsarAncla));
 
@@ -80,6 +90,8 @@ export function Landing({ claseFuentes }: { claseFuentes: string }) {
         start: 0,
         end: "max",
         onUpdate: (st) => {
+          // Sin Lenis, el viento de las tarjetas sale de aquí (px/s a px por fotograma).
+          if (!lenis && !quieto) velocidad.current = st.getVelocity() / 60;
           raiz.current?.querySelector(".lp-nav")?.setAttribute("data-fondo", st.scroll() < 80 ? "no" : "si");
         },
       });
@@ -128,6 +140,16 @@ export function Landing({ claseFuentes }: { claseFuentes: string }) {
       const cintas = gsap.utils.toArray<HTMLElement>(".lp-cinta-pista").map((pista, i) =>
         gsap.to(pista, { xPercent: i % 2 ? 0 : -50, ...(i % 2 ? { startAt: { xPercent: -50 } } : {}), duration: 38, ease: "none", repeat: -1 }),
       );
+      // Fuera de pantalla no corren.
+      gsap.utils.toArray<HTMLElement>(".lp-cinta-pista").forEach((pista, i) => {
+        ScrollTrigger.create({
+          trigger: pista.parentElement,
+          start: "top bottom",
+          end: "bottom top",
+          onToggle: (st) => cintas[i].paused(!st.isActive),
+          onRefresh: (st) => cintas[i].paused(!st.isActive),
+        });
+      });
       alReloj(() => {
         const empuje = 1 + Math.min(Math.abs(velocidad.current) * 0.12, 5);
         cintas.forEach((c) => c.timeScale(gsap.utils.interpolate(c.timeScale(), empuje, 0.1)));

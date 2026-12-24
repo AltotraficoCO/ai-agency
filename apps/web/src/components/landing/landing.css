@@ -1734,6 +1734,24 @@ html:has(.landing) body {
   }
 }
 
+/* ── Versión ligera: teléfonos y tabletas (misma consulta que ligero.ts) ── */
+
+@media (max-width: 959px), (pointer: coarse) {
+  .lp-garabato,
+  .lp-acento,
+  .lp-sello {
+    filter: none;
+  }
+  .lp-grano {
+    display: none;
+  }
+  .lp-nav {
+    background: rgb(17 17 17 / 0.95);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
 /* ── Sin movimiento ─────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
