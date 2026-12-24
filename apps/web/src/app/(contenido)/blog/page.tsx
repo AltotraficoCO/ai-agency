@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ARTICULOS, metadataContenido } from "@/lib/sitio-publico";
+import { todosLosArticulos } from "@/lib/blog";
+import { metadataContenido } from "@/lib/sitio-publico";
 import { EsquemaPagina } from "@/components/contenido/json-ld";
 import { fechaLarga } from "@/components/contenido/fecha";
 
@@ -15,7 +16,7 @@ export default function PaginaBlog() {
     <>
       <h1>Tu negocio en orden, con ayuda de la IA</h1>
       <p>Guías cortas para dueños de pymes: qué revisar, en qué orden y qué puedes delegar.</p>
-      {ARTICULOS.map((a) => (
+      {todosLosArticulos().map((a) => (
         <section key={a.ruta} className="border-t border-border py-6">
           <time dateTime={a.fecha} className="text-sm text-fg-muted">{fechaLarga(a.fecha)}</time>
           <h2 className="!mt-2">
