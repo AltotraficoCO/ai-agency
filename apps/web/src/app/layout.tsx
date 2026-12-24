@@ -23,16 +23,18 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   display: "swap",
+  // Solo sale en detalles pequeños: que no compita con el texto al cargar.
+  preload: false,
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITIO),
   title: {
-    default: "Strappy · Agentes de IA para WhatsApp",
+    default: "Strappy · Agentes de IA para pymes",
     template: "%s · Strappy",
   },
   description:
-    "Crea agentes de inteligencia artificial que atienden tu WhatsApp, y toma el control cuando haga falta.",
+    "Agentes de IA que contestan tu WhatsApp, vigilan tus anuncios, cuidan tu web y llevan tus cuentas. Tú das el visto bueno.",
   applicationName: "Strappy",
 };
 

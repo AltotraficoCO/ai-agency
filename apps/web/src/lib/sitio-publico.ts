@@ -18,7 +18,7 @@ export interface PaginaPublica {
 export const PAGINAS_CONTENIDO: readonly PaginaPublica[] = [
   { ruta: "/equipo-agentes-ia-pymes", enlace: "El equipo", actualizada: "2026-12-24" },
   { ruta: "/agente-ia-whatsapp-atencion-citas-pedidos", enlace: "WhatsApp con IA", actualizada: "2026-12-24" },
-  { ruta: "/gestion-anuncios-ia", enlace: "Anuncios con IA", actualizada: "2026-12-21" },
+  { ruta: "/gestion-anuncios-ia", enlace: "Anuncios con IA", actualizada: "2026-12-24" },
   { ruta: "/facturacion-cobranza-nomina-alegra-ia", enlace: "Alegra con IA", actualizada: "2026-12-24" },
   { ruta: "/blog", enlace: "Blog", actualizada: "2026-12-24" },
 ];
@@ -61,9 +61,8 @@ export function metadataContenido(pagina: {
       url,
       siteName: "Strappy",
       locale: "es_CO",
-      type: "article",
       images: [imagen],
-      ...(pagina.publicada ? { publishedTime: pagina.publicada } : {}),
+      ...(pagina.publicada ? { type: "article", publishedTime: pagina.publicada } : { type: "website" }),
     },
     twitter: { card: "summary_large_image", title: pagina.titulo, description: pagina.descripcion, images: [imagen.url] },
   };

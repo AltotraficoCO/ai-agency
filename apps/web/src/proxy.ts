@@ -34,6 +34,7 @@ const PUBLICAS = [
   "/terms",
   "/robots.txt",
   "/sitemap.xml",
+  "/manifest.webmanifest",
   ...PAGINAS_CONTENIDO.map((p) => p.ruta),
   "/auth",
   "/api/auth",

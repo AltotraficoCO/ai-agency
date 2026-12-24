@@ -16,4 +16,5 @@ storybook-static/
 .playwright-mcp/
 *.png
 !apps/web/src/app/*.png
+!apps/web/public/iconos/*.png
 !assets/*

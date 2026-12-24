@@ -1,6 +1,7 @@
 export const metadata = {
   title: "Términos del servicio",
   description: "Las condiciones para usar Strappy y contratar sus agentes.",
+  alternates: { canonical: "/terms" },
 };
 
 const ACTUALIZADOS = "22 de septiembre de 2026";

@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { PreguntasFrecuentes, type PreguntaFrecuente } from "@/components/contenido/json-ld";
+import { EsquemaPagina, PreguntasFrecuentes, type PreguntaFrecuente } from "@/components/contenido/json-ld";
 import { metadataContenido } from "@/lib/sitio-publico";
 
 const TITULO = "Gestión de Google Ads, Facebook e Instagram con IA sin agencia tradicional";
 const DESCRIPCION =
-  "El agente de Marketing de Strappy gestiona y optimiza tus campañas en Google Ads, Facebook e Instagram, con supervisión humana y pago por trabajo realizado. Comparativa con Madgicx, Optmyzr y AdCreative.ai.";
+  "Un agente de IA gestiona tus campañas de Google Ads, Facebook e Instagram y tú apruebas los cambios. Comparativa con Madgicx, Optmyzr y AdCreative.ai.";
 
 export const metadata = metadataContenido({ ruta: "/gestion-anuncios-ia", titulo: TITULO, tituloSeo: "Gestión de anuncios con IA sin agencia | Strappy", descripcion: DESCRIPCION });
 
@@ -115,6 +115,7 @@ export default function Pagina() {
       </p>
 
       <PreguntasFrecuentes faq={FAQ} />
+      <EsquemaPagina ruta="/gestion-anuncios-ia" nombre="Anuncios con IA" servicio={{ nombre: TITULO, descripcion: DESCRIPCION }} />
     </>
   );
 }

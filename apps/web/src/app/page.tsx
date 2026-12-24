@@ -16,7 +16,7 @@ import { SITIO } from "@/lib/sitio-publico";
 const mano = Gochi_Hand({ weight: "400", subsets: ["latin"], variable: "--font-mano", display: "swap" });
 
 export const metadata: Metadata = conSeo("/", {
-  title: { absolute: "Strappy · Tu agencia de IA" },
+  title: { absolute: "Strappy · Agentes de IA para WhatsApp, anuncios, web y cuentas" },
   description:
     "Contrata un equipo de agentes de IA que contesta tu WhatsApp, vigila tus anuncios, cuida tu web y lleva tus cuentas. Ellos hacen; tú das el visto bueno.",
   alternates: { canonical: SITIO },
@@ -43,12 +43,12 @@ export default function PaginaConoce() {
               "@id": `${SITIO}/#organizacion`,
               name: "Strappy",
               url: SITIO,
-              logo: `${SITIO}/apple-icon.png`,
+              logo: `${SITIO}/iconos/icono-512.png`,
               email: "hola@strappy.io",
               description:
                 "Equipo de agentes de IA para pymes de España y Latinoamérica: Comunicaciones, Marketing, Desarrollo y Financiero, con supervisión humana y pago por trabajo realizado.",
             },
-            { "@type": "WebSite", name: "Strappy", url: SITIO, inLanguage: "es", publisher: { "@id": `${SITIO}/#organizacion` } },
+            { "@type": "WebSite", "@id": `${SITIO}/#sitio`, name: "Strappy", url: SITIO, inLanguage: "es", publisher: { "@id": `${SITIO}/#organizacion` } },
           ],
         }}
       />

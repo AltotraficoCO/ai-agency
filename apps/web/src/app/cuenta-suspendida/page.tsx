@@ -1,4 +1,4 @@
-export const metadata = { title: "Cuenta suspendida" };
+export const metadata = { title: "Cuenta suspendida", robots: { index: false } };
 
 export default function PaginaCuentaSuspendida() {
   return (

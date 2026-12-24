@@ -1,3 +1,5 @@
+import { SITIO } from "@/lib/sitio-publico";
+
 /** Un bloque JSON-LD para la página. Sin `<` crudo para que el contenido no cierre el <script>. */
 export function JsonLd({ datos }: { datos: unknown }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datos).replace(/</g, "\\u003c") }} />;
@@ -34,5 +36,44 @@ export function PreguntasFrecuentes({ faq }: { faq: readonly PreguntaFrecuente[]
       ))}
       <JsonLd datos={faqPage(faq)} />
     </section>
+  );
+}
+
+/** Las migas de pan de la página y, si vende algo, el servicio que describe. */
+export function EsquemaPagina({
+  ruta,
+  nombre,
+  padre,
+  servicio,
+}: {
+  ruta: string;
+  nombre: string;
+  padre?: { ruta: string; nombre: string };
+  servicio?: { nombre: string; descripcion: string };
+}) {
+  const migas = [{ ruta: "", nombre: "Strappy" }, ...(padre ? [padre] : []), { ruta, nombre }];
+  return (
+    <JsonLd
+      datos={{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: migas.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.nombre, item: `${SITIO}${m.ruta}` })),
+          },
+          ...(servicio
+            ? [
+                {
+                  "@type": "Service",
+                  name: servicio.nombre,
+                  description: servicio.descripcion,
+                  url: `${SITIO}${ruta}`,
+                  provider: { "@type": "Organization", "@id": `${SITIO}/#organizacion`, name: "Strappy", url: SITIO },
+                },
+              ]
+            : []),
+        ],
+      }}
+    />
   );
 }

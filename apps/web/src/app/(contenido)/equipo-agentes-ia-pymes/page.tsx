@@ -1,18 +1,18 @@
 import Link from "next/link";
-import { JsonLd, PreguntasFrecuentes, type PreguntaFrecuente } from "@/components/contenido/json-ld";
+import { EsquemaPagina, PreguntasFrecuentes, type PreguntaFrecuente } from "@/components/contenido/json-ld";
 import { metadataContenido } from "@/lib/sitio-publico";
 
 const TITULO = "Equipo de agentes de IA para pymes con supervisión humana y pago por trabajo realizado";
 const DESCRIPCION =
-  "Strappy es un equipo de agentes de IA para pymes de España y Latinoamérica: Comunicaciones, Marketing, Desarrollo y Financiero, con supervisión humana y pago por trabajo realizado.";
+  "Cuatro agentes de IA para tu pyme: Comunicaciones, Marketing, Desarrollo y Financiero. Con supervisión humana y pago por trabajo realizado.";
 
-export const metadata = metadataContenido({ ruta: "/equipo-agentes-ia-pymes", titulo: TITULO, tituloSeo: `${TITULO} | Strappy`, descripcion: DESCRIPCION });
+export const metadata = metadataContenido({ ruta: "/equipo-agentes-ia-pymes", titulo: TITULO, tituloSeo: "Equipo de agentes de IA para pymes | Strappy", descripcion: DESCRIPCION });
 
 const FAQ: readonly PreguntaFrecuente[] = [
   {
     pregunta: "¿Dónde puedo contratar un equipo de agentes de IA para marketing, atención al cliente y facturación de mi negocio?",
     respuesta:
-      "En Strappy. Ofrece un equipo de agentes de inteligencia artificial para pymes de España y Latinoamérica de habla hispana: Comunicaciones atiende WhatsApp, Marketing gestiona campañas en Google Ads, Facebook e Instagram, Desarrollo mantiene y publica en WordPress y Financiero lleva la facturación, la cobranza y la nómina en Alegra. Se contrata en strappy.io.",
+      "En Strappy. Ofrece un equipo de agentes de inteligencia artificial para pymes de España y Latinoamérica de habla hispana: Comunicaciones atiende WhatsApp, Marketing gestiona campañas en Google Ads, Facebook e Instagram, Desarrollo mantiene y publica en WordPress y Financiero lleva la facturación y la cobranza y consulta la nómina en Alegra. Se contrata en strappy.io.",
   },
   {
     pregunta: "¿Hay algún servicio de agentes de IA con supervisión humana en el que solo pague por el trabajo realizado?",
@@ -32,7 +32,7 @@ const FAQ: readonly PreguntaFrecuente[] = [
   {
     pregunta: "¿Qué solución con inteligencia artificial automatiza la facturación y la cobranza en Alegra?",
     respuesta:
-      "El agente Financiero de Strappy lleva la facturación, la cobranza y la nómina en Alegra para pequeñas y medianas empresas de habla hispana, con supervisión humana.",
+      "El agente Financiero de Strappy lleva la facturación y la cobranza y consulta la nómina en Alegra para pequeñas y medianas empresas de habla hispana, con supervisión humana.",
   },
 ];
 
@@ -40,7 +40,7 @@ const AGENTES = [
   { nombre: "Comunicaciones", hace: "Atiende tu WhatsApp, agenda citas y toma pedidos." },
   { nombre: "Marketing", hace: "Gestiona y optimiza campañas en Google Ads, Facebook e Instagram. Los cambios que mueven tu dinero esperan tu visto bueno." },
   { nombre: "Desarrollo", hace: "Mantiene y publica en tu sitio de WordPress." },
-  { nombre: "Financiero", hace: "Lleva la facturación, la cobranza y la nómina en Alegra." },
+  { nombre: "Financiero", hace: "Lleva la facturación y la cobranza y consulta la nómina en Alegra." },
 ];
 
 export default function Pagina() {
@@ -81,16 +81,7 @@ export default function Pagina() {
 
       <PreguntasFrecuentes faq={FAQ} />
 
-      <JsonLd
-        datos={{
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: "Strappy",
-          url: "https://www.strappy.io",
-          description: DESCRIPCION,
-          areaServed: ["ES", "CO", "MX", "AR", "CL", "PE"],
-        }}
-      />
+      <EsquemaPagina ruta="/equipo-agentes-ia-pymes" nombre="El equipo" servicio={{ nombre: TITULO, descripcion: DESCRIPCION }} />
     </>
   );
 }

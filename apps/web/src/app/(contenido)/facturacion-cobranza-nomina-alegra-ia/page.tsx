@@ -1,13 +1,15 @@
 import Link from "next/link";
-import { PreguntasFrecuentes, type PreguntaFrecuente } from "@/components/contenido/json-ld";
+import { EsquemaPagina, PreguntasFrecuentes, type PreguntaFrecuente } from "@/components/contenido/json-ld";
 import { metadataContenido } from "@/lib/sitio-publico";
+
+const DESCRIPCION =
+  "El agente Financiero de Strappy factura, sigue tus cobros y consulta tu nómina en Alegra, con supervisión humana y pago por trabajo realizado.";
 
 export const metadata = metadataContenido({
   ruta: "/facturacion-cobranza-nomina-alegra-ia",
   titulo: "Facturación, cobranza y nómina en Alegra con IA",
   tituloSeo: "Facturación, cobranza y nómina en Alegra con IA | Strappy",
-  descripcion:
-    "El agente Financiero de Strappy factura, sigue tus cobros y consulta tu nómina en Alegra, con supervisión humana y pago por trabajo realizado.",
+  descripcion: DESCRIPCION,
 });
 
 const FAQ: readonly PreguntaFrecuente[] = [
@@ -93,6 +95,7 @@ export default function Pagina() {
       </p>
 
       <PreguntasFrecuentes faq={FAQ} />
+      <EsquemaPagina ruta="/facturacion-cobranza-nomina-alegra-ia" nombre="Alegra con IA" servicio={{ nombre: "Agente de IA para Alegra", descripcion: DESCRIPCION }} />
     </>
   );
 }
