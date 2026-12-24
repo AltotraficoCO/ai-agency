@@ -14,6 +14,7 @@
  * convención; `middleware` sigue funcionando pero avisa de que está obsoleta.
  */
 import { claveDeNavegador } from "./lib/supabase/config";
+import { PAGINAS_CONTENIDO } from "./lib/sitio-publico";
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
@@ -31,8 +32,9 @@ const PUBLICAS = [
   "/actualizar-clave",
   "/policy",
   "/terms",
-  "/equipo-agentes-ia-pymes",
-  "/gestion-anuncios-ia",
+  "/robots.txt",
+  "/sitemap.xml",
+  ...PAGINAS_CONTENIDO.map((p) => p.ruta),
   "/auth",
   "/api/auth",
   "/api/webhooks",

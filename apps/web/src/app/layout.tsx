@@ -3,6 +3,7 @@ import { Fredoka, JetBrains_Mono, Nunito } from "next/font/google";
 import { ThemeProvider, Toaster, TooltipProvider } from "@strappy/ui";
 import "@strappy/ui/styles.css";
 import "./globals.css";
+import { SITIO } from "@/lib/sitio-publico";
 
 // Plastilina: Nunito para leer y trabajar, Fredoka para los títulos. Las dos
 // son redondas como los personajes, sin llegar a ser de juguete.
@@ -25,6 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITIO),
   title: {
     default: "Strappy · Agentes de IA para WhatsApp",
     template: "%s · Strappy",

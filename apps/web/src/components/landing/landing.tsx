@@ -13,6 +13,7 @@
  * propio componente con Matter.js. Todo respeta `prefers-reduced-motion`.
  */
 import { AtosFaq } from "@/components/AtosFaq";
+import { PAGINAS_CONTENIDO } from "@/lib/sitio-publico";
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -593,9 +594,12 @@ export function Landing({ claseFuentes }: { claseFuentes: string }) {
           <Strap pose="dormido" size={30} animate={false} />
           <span>strappy</span>
         </div>
-        <nav aria-label="Legal">
-          <Link href="/equipo-agentes-ia-pymes">El equipo de agentes</Link>
-          <Link href="/gestion-anuncios-ia">Anuncios con IA</Link>
+        <nav aria-label="Pie de página">
+          {PAGINAS_CONTENIDO.map((p) => (
+            <Link key={p.ruta} href={p.ruta}>
+              {p.enlace}
+            </Link>
+          ))}
           <Link href="/policy">Privacidad</Link>
           <Link href="/terms">Términos</Link>
           <Link href="/entrar">Entrar</Link>
