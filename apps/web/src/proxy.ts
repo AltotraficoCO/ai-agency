@@ -107,6 +107,6 @@ export async function proxy(peticion: NextRequest) {
 
 export const config = {
   // Se excluyen los estáticos: pasar cada icono por aquí es gastar una llamada
-  // de red a Supabase por cada archivo de la página.
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)"],
+  // de red a Supabase por cada archivo de la página.  Tampoco `_vercel`, que es la medición de visitas.
+  matcher: ["/((?!_next/static|_next/image|_vercel|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)"],
 };

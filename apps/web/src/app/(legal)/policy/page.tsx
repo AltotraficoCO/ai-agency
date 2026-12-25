@@ -4,7 +4,7 @@ export const metadata = {
   alternates: { canonical: "/policy" },
 };
 
-const ACTUALIZADA = "22 de septiembre de 2026";
+const ACTUALIZADA = "25 de diciembre de 2026";
 
 export default function Pagina() {
   return (
@@ -27,7 +27,7 @@ export default function Pagina() {
       </p>
 
       <h2>2. Qué datos tratamos</h2>
-      <p>Distinguimos tres grupos.</p>
+      <p>Distinguimos cuatro grupos.</p>
       <h3>Datos de tu cuenta</h3>
       <p>
         Nombre, correo electrónico, contraseña cifrada, nombre de tu empresa, datos de facturación
@@ -61,6 +61,12 @@ export default function Pagina() {
           sitio.
         </li>
       </ul>
+      <h3>Visitas a nuestras páginas públicas</h3>
+      <p>
+        Contamos las visitas a la portada, el blog y las demás páginas públicas con Vercel Web
+        Analytics: qué página se vio, desde qué sitio se llegó, el país y el tipo de dispositivo y
+        navegador. No usa cookies y no medimos lo que haces dentro de tu cuenta.
+      </p>
       <h3>Datos de las personas que hablan con tus agentes</h3>
       <p>
         Cuando un agente atiende a un cliente tuyo por WhatsApp, Strappy guarda el número, el nombre
@@ -93,7 +99,8 @@ export default function Pagina() {
           <strong>Supabase</strong>: la base de datos donde vive tu cuenta.
         </li>
         <li>
-          <strong>Vercel</strong>: donde se ejecuta la aplicación.
+          <strong>Vercel</strong>: donde se ejecuta la aplicación y se cuentan las visitas a las páginas
+          públicas.
         </li>
         <li>
           <strong>Wompi</strong>: el cobro y la custodia de la tarjeta, si registras una.
