@@ -129,7 +129,7 @@ export default function Pagina() {
       <p>
         Estos términos se rigen por las leyes de la República de Colombia. Antes de acudir a los
         tribunales intentaremos resolver cualquier diferencia de buena fe escribiéndonos a{" "}
-        <a href="mailto:hola@strappy.io">hola@strappy.io</a>.
+        <a href="mailto:atencion@altotrafico.co">atencion@altotrafico.co</a>.
       </p>
 
       <h2>12. Cambios</h2>

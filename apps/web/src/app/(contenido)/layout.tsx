@@ -30,7 +30,7 @@ export default function LayoutContenido({ children }: { children: React.ReactNod
         <footer className="mt-16 flex flex-wrap gap-4 border-t border-border pt-6 text-sm text-fg-muted">
           <Link href="/policy">Privacidad</Link>
           <Link href="/terms">Términos</Link>
-          <a href="mailto:hola@strappy.io">hola@strappy.io</a>
+          <a href="mailto:atencion@altotrafico.co">atencion@altotrafico.co</a>
         </footer>
       </div>
     </div>
