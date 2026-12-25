@@ -7,8 +7,8 @@ export default function PaginaCuentaSuspendida() {
         <h1 className="text-xl font-semibold tracking-tight text-fg">Tu cuenta está suspendida</h1>
         <p className="text-base text-fg-secondary">
           Tus agentes están detenidos y tus datos siguen guardados. Escríbenos a{" "}
-          <a href="mailto:hola@strappy.io" className="underline">
-            hola@strappy.io
+          <a href="mailto:atencion@altotrafico.co" className="underline">
+            atencion@altotrafico.co
           </a>{" "}
           para resolverlo.
         </p>

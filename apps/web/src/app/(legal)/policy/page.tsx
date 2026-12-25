@@ -23,7 +23,7 @@ export default function Pagina() {
       <p>
         El responsable del tratamiento es Strappy, accesible en{" "}
         <a href="https://strappy.io">strappy.io</a>. Para cualquier asunto sobre tus datos escribe a{" "}
-        <a href="mailto:hola@strappy.io">hola@strappy.io</a>.
+        <a href="mailto:atencion@altotrafico.co">atencion@altotrafico.co</a>.
       </p>
 
       <h2>2. Qué datos tratamos</h2>
@@ -146,7 +146,7 @@ export default function Pagina() {
         Puedes conocer, actualizar, rectificar y suprimir tus datos, y revocar en cualquier momento
         la autorización que nos diste, conforme a la Ley 1581 de 2012 de Colombia y a la normativa
         que te sea aplicable. Puedes hacerlo desde los ajustes de tu cuenta o escribiendo a{" "}
-        <a href="mailto:hola@strappy.io">hola@strappy.io</a>. Respondemos en un máximo de 15 días
+        <a href="mailto:atencion@altotrafico.co">atencion@altotrafico.co</a>. Respondemos en un máximo de 15 días
         hábiles.
       </p>
       <p>

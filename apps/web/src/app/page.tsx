@@ -44,7 +44,7 @@ export default function PaginaConoce() {
               name: "Strappy",
               url: SITIO,
               logo: `${SITIO}/iconos/icono-512.png`,
-              email: "hola@strappy.io",
+              email: "atencion@altotrafico.co",
               description:
                 "Equipo de agentes de IA para pymes de España y Latinoamérica: Comunicaciones, Marketing, Desarrollo y Financiero, con supervisión humana y pago por trabajo realizado.",
             },
