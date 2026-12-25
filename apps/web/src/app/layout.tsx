@@ -37,6 +37,8 @@ export const metadata: Metadata = {
   description:
     "Agentes de IA que contestan tu WhatsApp, vigilan tus anuncios, cuidan tu web y llevan tus cuentas. Tú das el visto bueno.",
   applicationName: "Strappy",
+  // La propiedad de Search Console: quitarla pierde la verificación.
+  verification: { google: "cEuyMRWdKsZGM4ardMsCJiwfg6vsjAGJjQ1hQGw7iYE" },
 };
 
 export const viewport: Viewport = {
