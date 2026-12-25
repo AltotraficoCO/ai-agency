@@ -19,6 +19,13 @@ const nextConfig: NextConfig = {
   // `read-excel-file` cargan sus dependencias en tiempo de ejecución.
   serverExternalPackages: ["pg", "unpdf", "mammoth", "read-excel-file"],
 
+  // Los artículos del blog que llegan como archivo (src/lib/blog.ts).
+  outputFileTracingIncludes: {
+    "/blog": ["./src/content/blog/**/*"],
+    "/blog/[slug]": ["./src/content/blog/**/*"],
+    "/sitemap.xml": ["./src/content/blog/**/*"],
+  },
+
   /**
    * Por qué webpack y no Turbopack.
    *
