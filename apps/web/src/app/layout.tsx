@@ -3,6 +3,7 @@ import { Fredoka, JetBrains_Mono, Nunito } from "next/font/google";
 import { ThemeProvider, Toaster, TooltipProvider } from "@strappy/ui";
 import "@strappy/ui/styles.css";
 import "./globals.css";
+import { Visitas } from "@/components/medicion/visitas";
 import { SITIO } from "@/lib/sitio-publico";
 
 // Plastilina: Nunito para leer y trabajar, Fredoka para los títulos. Las dos
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Toaster />
           </TooltipProvider>
         </ThemeProvider>
+        <Visitas />
       </body>
     </html>
   );
