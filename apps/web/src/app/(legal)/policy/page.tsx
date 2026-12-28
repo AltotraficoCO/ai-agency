@@ -1,10 +1,12 @@
+import { CambiarCookies } from "@/components/medicion/analitica";
+
 export const metadata = {
   title: "Política de privacidad",
   description: "Qué datos trata Strappy, para qué, con quién y qué derechos tienes.",
   alternates: { canonical: "/policy" },
 };
 
-const ACTUALIZADA = "25 de diciembre de 2026";
+const ACTUALIZADA = "27 de diciembre de 2026";
 
 export default function Pagina() {
   return (
@@ -65,8 +67,16 @@ export default function Pagina() {
       <p>
         Contamos las visitas a la portada, el blog y las demás páginas públicas con Vercel Web
         Analytics: qué página se vio, desde qué sitio se llegó, el país y el tipo de dispositivo y
-        navegador. No usa cookies y no medimos lo que haces dentro de tu cuenta.
+        navegador. Esta medición no usa cookies.
       </p>
+      <p>
+        Si lo aceptas en el aviso de cookies, usamos además Google Analytics en esas mismas páginas.
+        Guarda en tu navegador las cookies <code>_ga</code> y <code>_ga_*</code>, que duran hasta dos
+        años y distinguen a un visitante de otro sin decirnos quién es. No la usamos para publicidad,
+        no se carga nada de Google si no aceptas y no medimos lo que haces dentro de tu cuenta.
+        Puedes cambiar de opinión cuando quieras:
+      </p>
+      <CambiarCookies />
       <h3>Datos de las personas que hablan con tus agentes</h3>
       <p>
         Cuando un agente atiende a un cliente tuyo por WhatsApp, Strappy guarda el número, el nombre
@@ -101,6 +111,10 @@ export default function Pagina() {
         <li>
           <strong>Vercel</strong>: donde se ejecuta la aplicación y se cuentan las visitas a las páginas
           públicas.
+        </li>
+        <li>
+          <strong>Google Analytics</strong>: las visitas a las páginas públicas, solo si aceptas sus
+          cookies.
         </li>
         <li>
           <strong>Wompi</strong>: el cobro y la custodia de la tarjeta, si registras una.
