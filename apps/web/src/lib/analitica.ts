@@ -1,9 +1,12 @@
+import { retirarClarity } from "./clarity";
 import { visitaMedible } from "./visitas";
 
 /** El flujo web «Strappy web» de Google Analytics. Es público: viaja en la página. */
 export const ID_ANALITICA = "G-MTCCNZH6HV";
 
-const CLAVE = "strappy_analitica";
+// Cambia de nombre cuando el aviso pide permiso para algo más: un «sí» anterior
+// a Clarity solo valía para Google Analytics.
+const CLAVE = "strappy_medicion";
 const CAMBIO = "strappy:analitica";
 
 export type Eleccion = "si" | "no";
@@ -117,4 +120,5 @@ function retirar() {
     document.cookie = `${nombre}=; Max-Age=0; path=/`;
     document.cookie = `${nombre}=; Max-Age=0; path=/; domain=.${dominio}`;
   }
+  retirarClarity(dominio);
 }

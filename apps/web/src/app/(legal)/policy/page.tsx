@@ -6,7 +6,7 @@ export const metadata = {
   alternates: { canonical: "/policy" },
 };
 
-const ACTUALIZADA = "27 de diciembre de 2026";
+const ACTUALIZADA = "28 de diciembre de 2026";
 
 export default function Pagina() {
   return (
@@ -72,9 +72,20 @@ export default function Pagina() {
       <p>
         Si lo aceptas en el aviso de cookies, usamos además Google Analytics en esas mismas páginas.
         Guarda en tu navegador las cookies <code>_ga</code> y <code>_ga_*</code>, que duran hasta dos
-        años y distinguen a un visitante de otro sin decirnos quién es. No la usamos para publicidad,
-        no se carga nada de Google si no aceptas y no medimos lo que haces dentro de tu cuenta.
-        Puedes cambiar de opinión cuando quieras:
+        años y distinguen a un visitante de otro sin decirnos quién es.
+      </p>
+      <p>
+        Con ese mismo permiso usamos Microsoft Clarity en la portada, el blog y las páginas
+        informativas. Graba cómo se recorre la página (movimientos, clics y desplazamiento) para
+        encontrar lo que no se entiende, y oculta lo que se escribe en los campos. Guarda las cookies{" "}
+        <code>_clck</code>, que dura hasta un año, y <code>_clsk</code>, que dura un día. No graba las
+        páginas de entrada y registro. Microsoft explica cómo trata estos datos en su{" "}
+        <a href="https://privacy.microsoft.com/es-es/privacystatement">declaración de privacidad</a>.
+      </p>
+      <p>
+        No usamos ninguna de las dos para publicidad, no se carga nada de Google ni de Clarity si no
+        aceptas, y no medimos ni grabamos lo que haces dentro de tu cuenta. Puedes cambiar de opinión
+        cuando quieras:
       </p>
       <CambiarCookies />
       <h3>Datos de las personas que hablan con tus agentes</h3>
@@ -115,6 +126,10 @@ export default function Pagina() {
         <li>
           <strong>Google Analytics</strong>: las visitas a las páginas públicas, solo si aceptas sus
           cookies.
+        </li>
+        <li>
+          <strong>Microsoft Clarity</strong>: cómo se recorren las páginas públicas, solo si aceptas
+          sus cookies.
         </li>
         <li>
           <strong>Wompi</strong>: el cobro y la custodia de la tarjeta, si registras una.

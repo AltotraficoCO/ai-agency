@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 import { Button } from "@strappy/ui";
 import { alCambiarEleccion, guardarEleccion, leerEleccion, pausar, registrarVista } from "@/lib/analitica";
+import { grabable, grabar, pararGrabacion } from "@/lib/clarity";
 import { SITIO } from "@/lib/sitio-publico";
 import { visitaMedible } from "@/lib/visitas";
 
@@ -12,8 +13,9 @@ import { visitaMedible } from "@/lib/visitas";
 const useEleccion = () => useSyncExternalStore(alCambiarEleccion, leerEleccion, () => "pendiente" as const);
 
 /**
- * Google Analytics en las páginas públicas, solo con permiso. Hasta que el
- * visitante acepta no se carga nada de Google; la aplicación no se mide nunca.
+ * Google Analytics y Microsoft Clarity en las páginas públicas, solo con
+ * permiso. Hasta que el visitante acepta no se carga nada de ninguno de los
+ * dos; la aplicación no se mide ni se graba nunca.
  */
 export function Analitica() {
   const ruta = usePathname();
@@ -31,6 +33,11 @@ export function Analitica() {
     return () => clearTimeout(espera);
   }, [ruta, eleccion]);
 
+  useEffect(() => {
+    if (eleccion === "si" && grabable(location.href)) grabar();
+    else pararGrabacion();
+  }, [ruta, eleccion]);
+
   if (!publica || eleccion !== null) return null;
   return (
     <section
@@ -38,8 +45,8 @@ export function Analitica() {
       className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl rounded-lg border-2 border-border bg-raised p-4 text-sm text-fg shadow-e3"
     >
       <p>
-        Con tu permiso usamos cookies de Google Analytics para saber cuánta gente visita el sitio. Sin él, nada cambia
-        para ti.{" "}
+        Con tu permiso usamos cookies de Google Analytics y Microsoft Clarity para saber cuánta gente visita el sitio y
+        cómo lo recorre. Sin él, nada cambia para ti.{" "}
         <Link href="/policy" className="underline underline-offset-4">
           Más información
         </Link>
