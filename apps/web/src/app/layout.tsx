@@ -3,6 +3,7 @@ import { Fredoka, JetBrains_Mono, Nunito } from "next/font/google";
 import { ThemeProvider, Toaster, TooltipProvider } from "@strappy/ui";
 import "@strappy/ui/styles.css";
 import "./globals.css";
+import { Analitica } from "@/components/medicion/analitica";
 import { Visitas } from "@/components/medicion/visitas";
 import { SITIO } from "@/lib/sitio-publico";
 
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <TooltipProvider delayDuration={200}>
             {children}
             <Toaster />
+            <Analitica />
           </TooltipProvider>
         </ThemeProvider>
         <Visitas />
